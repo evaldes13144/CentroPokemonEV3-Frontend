@@ -1,16 +1,32 @@
-# React + Vite
+# Centro Pokemon - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicacion web en React + Vite integrada via API REST (`/api/v1`) con el backend de Centro Pokemon. Incluye autenticacion basada en tokens JWT, persistencia de sesion ante recargas y restricciones de acceso por rol (`ADMIN`, `VENDEDOR` y `CLIENTE`).
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 18+
+- Backend ejecutandose en `http://localhost:8080` (configurable mediante `VITE_API_URL` en `.env`)
 
-## React Compiler
+## Instalacion y ejecucion
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```powershell
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+La aplicacion quedara disponible en `http://localhost:5173`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Scripts disponibles
+
+- `npm run dev`: servidor de desarrollo Vite
+- `npm run build`: compilacion de produccion
+- `npm test -- --run`: ejecucion de pruebas unitarias y de integracion (Vitest)
+- `npm run lint`: analisis estatico con ESLint
+
+## Roles y accesos
+
+| Rol | Cuenta de prueba | Accesos en la interfaz |
+| :--- | :--- | :--- |
+| **ADMIN** | `admin@centropokemon.cl` / `admin123` | Acceso total: tienda + Panel Admin (CRUD de productos, categorias, usuarios y gestion de boletas) |
+| **VENDEDOR** | `vendedor@centropokemon.cl` / `vendedor123` | Vista exclusiva con lista/detalle de productos y lista/detalle de ordenes (todos los demas accesos permanecen ocultos) |
+| **CLIENTE** | `cliente@centropokemon.cl` / `cliente123` | Tienda, carrito, checkout conectado al backend y vista de historial personal (`/mis-boletas`) |
